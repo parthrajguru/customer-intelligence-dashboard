@@ -1,0 +1,249 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #0a0a0a;
+  color: #e2e8f0;
+  min-height: 100vh;
+}
+
+.app { max-width: 1100px; margin: 0 auto; padding: 60px 24px; }
+
+/* Navbar */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 80px;
+}
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #f8fafc;
+}
+.navbar-dot {
+  width: 8px;
+  height: 8px;
+  background: #22c55e;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #22c55e;
+}
+.navbar-links {
+  display: flex;
+  gap: 24px;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* Hero */
+.hero {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 80px;
+  padding: 0 16px;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #6b7280;
+  background: #111111;
+  border: 1px solid #1e1e1e;
+  padding: 4px 12px;
+  border-radius: 20px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+.hero-badge-dot {
+  width: 6px;
+  height: 6px;
+  background: #22c55e;
+  border-radius: 50%;
+  box-shadow: 0 0 6px #22c55e;
+}
+.hero h1 {
+  font-size: 52px;
+  font-weight: 700;
+  color: #f8fafc;
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+  margin-bottom: 16px;
+}
+.hero h1 span { color: #60a5fa; }
+.hero p {
+  font-size: 15px;
+  color: #6b7280;
+  line-height: 1.7;
+  margin-bottom: 32px;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.hero-buttons { display: flex; gap: 12px; justify-content: center; align-items: center; }
+
+.btn-primary {
+  padding: 11px 24px;
+  background: #ffffff;
+  color: #0a0a0a;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  letter-spacing: 0.2px;
+}
+.btn-primary:hover:not(:disabled) { background: #e2e8f0; }
+.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.btn-secondary {
+  padding: 11px 24px;
+  background: transparent;
+  color: #9ca3af;
+  border: 1px solid #1e1e1e;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Stats row */
+.stats-row {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  margin-top: 48px;
+  padding-top: 48px;
+  border-top: 1px solid #1a1a1a;
+}
+.stat { text-align: center; }
+.stat-value { font-size: 22px; font-weight: 700; color: #f8fafc; margin-bottom: 4px; }
+.stat-label { font-size: 11px; color: #6b7280; text-transform: uppercase; letter-spacing: 0.5px; }
+
+.error { color: #ef4444; margin-bottom: 16px; font-size: 13px; text-align: center; }
+
+/* Loading */
+.loading { text-align: center; padding: 80px; }
+.spinner {
+  width: 36px; height: 36px;
+  border: 3px solid #1e1e1e;
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  margin: 0 auto 16px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading p { color: #6b7280; font-size: 13px; }
+
+/* Section Labels */
+.section-label {
+  font-size: 11px;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #1a1a1a;
+}
+
+/* Summary Cards */
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+.card {
+  background: #111111;
+  border-radius: 8px;
+  padding: 20px;
+  border: 1px solid #1e1e1e;
+  transition: border-color 0.2s;
+}
+.card:hover { border-color: #2a2a2a; }
+.card-value { font-size: 26px; font-weight: 700; color: #f8fafc; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+.card-value.red { color: #ef4444; }
+.card-value.blue { color: #60a5fa; }
+.card-label { font-size: 11px; color: #6b7280; text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* Charts */
+.charts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+.chart-box {
+  background: #111111;
+  border-radius: 8px;
+  padding: 20px;
+  border: 1px solid #1e1e1e;
+}
+.chart-box h2 { font-size: 12px; font-weight: 500; color: #6b7280; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* Table */
+.table-box {
+  background: #111111;
+  border-radius: 8px;
+  padding: 20px;
+  border: 1px solid #1e1e1e;
+  margin-bottom: 20px;
+  overflow-x: auto;
+}
+.table-box h2 { font-size: 12px; font-weight: 500; color: #6b7280; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+table { width: 100%; border-collapse: collapse; }
+th {
+  text-align: left;
+  font-size: 11px;
+  color: #4b5563;
+  padding: 8px 12px;
+  border-bottom: 1px solid #1e1e1e;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 500;
+}
+td {
+  padding: 10px 12px;
+  font-size: 13px;
+  border-bottom: 1px solid #161616;
+  color: #d1d5db;
+}
+tr:hover td { background: #141414; }
+tr:last-child td { border-bottom: none; }
+.issue { max-width: 300px; color: #9ca3af; }
+
+/* Badges */
+.badge {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+.badge.blue { background: #1e3a5f; color: #60a5fa; }
+
+/* Insights */
+.insights {
+  background: #111111;
+  border-radius: 8px;
+  padding: 20px;
+  border: 1px solid #1e1e1e;
+  margin-bottom: 20px;
+}
+.insight-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.insight-card {
+  background: #0d0d0d;
+  border-radius: 6px;
+  padding: 16px;
+  border: 1px solid #1e1e1e;
+}
+.insight-card h3 { font-size: 12px; font-weight: 600; margin-bottom: 8px; color: #60a5fa; text-transform: uppercase; letter-spacing: 0.5px; }
+.insight-card p { font-size: 13px; color: #9ca3af; line-height: 1.6; }
+
+/* Recharts dark theme */
+.recharts-text { fill: #6b7280 !important; }
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line { stroke: #1e1e1e !important; }
